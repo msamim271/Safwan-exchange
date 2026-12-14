@@ -1,91 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAFWAN EXCHANGE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a32">
+<title>Safwan Exchange | Money Exchange & Remittance</title>
 <style>
-:root{--navy:#103654;--blue:#176b9b;--pale:#eef6fb;--ink:#173247}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f7fa;color:var(--ink)}
-header{background:linear-gradient(135deg,#0d2c45,#176b9b);color:white;padding:30px 18px 42px;text-align:center}
-.brand{font-size:clamp(27px,6vw,42px);font-weight:800;letter-spacing:2px;margin:0}
-.sub{margin:10px 0 0;color:#d9edf9;letter-spacing:2px;font-size:12px}
-.wrap{max-width:760px;margin:-22px auto 40px;padding:0 16px}
-.panel{background:white;border-radius:18px;padding:23px;box-shadow:0 10px 30px #12334b14}
-h2{margin:0 0 18px;font-size:20px;color:var(--navy)}
-.pair{display:flex;align-items:center;justify-content:center;gap:15px;background:var(--pale);padding:16px;border-radius:13px;margin-bottom:18px;font-size:20px;font-weight:700}
-.flag{font-size:27px}.arrow{color:var(--blue)}
-.rates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.rate{border:1px solid #dce8ef;border-radius:14px;padding:18px;text-align:center}
-.rate small{display:block;color:#61798a;font-weight:700;letter-spacing:1px}
-.rate strong{display:block;font-size:clamp(23px,5vw,31px);color:var(--navy);margin-top:9px}
-.currency{font-size:13px;color:#60798a;margin-top:4px}
-.updated{text-align:center;color:#718594;font-size:12px;margin:17px 0 0}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-button,a.btn{border:0;border-radius:11px;padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;flex:1}
-.whatsapp{background:#168b55;color:white}.admin{background:#eaf2f7;color:var(--navy)}
-footer{text-align:center;color:#8293a0;font-size:12px;padding:0 15px 25px}
-.hidden{display:none!important}.formrow{margin:12px 0}.formrow label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
-input{width:100%;padding:12px;border:1px solid #ccdbe4;border-radius:9px;font-size:16px}
-.modal{position:fixed;inset:0;background:#081b2acc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
-.dialog{background:white;border-radius:16px;padding:22px;width:min(100%,420px);max-height:90vh;overflow:auto}
-.dialog h2{margin-bottom:8px}.hint{font-size:12px;color:#718594;line-height:1.5}
-.save{background:var(--blue);color:white;width:100%;margin-top:8px}.cancel{background:#edf2f5;color:#29465b;width:100%;margin-top:8px}
-@media(max-width:430px){.panel{padding:18px}.rates{gap:9px}.rate{padding:14px 8px}}
+:root{--navy:#101a32;--navy2:#1c2c50;--gold:#d9b765;--cream:#f7f5ef;--ink:#172238;--muted:#667085}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(125deg,#0d172d 0%,#1b2c50 65%,#293c61 100%);color:white;overflow:hidden}
+nav{max-width:1120px;margin:auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px;color:var(--gold);font-size:22px}
+.coin{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:24px}
+nav a{color:#f7f7f7;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{max-width:1120px;margin:auto;padding:48px 22px 90px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:36px}
+.kicker{color:var(--gold);font-weight:bold;letter-spacing:2px;font-size:12px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.12;margin:14px 0}
+.hero p{color:#e0e6f0;line-height:1.8;font-size:16px;max-width:580px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:14px 20px;border-radius:9px;text-decoration:none;font-weight:800;background:var(--gold);color:#14203a}
+.btn.outline{background:transparent;color:white;border:1px solid #9ba8bd}
+.hero-photo{position:relative}
+.hero-photo img{width:100%;height:330px;object-fit:cover;border-radius:22px;border:1px solid #ffffff30;box-shadow:0 22px 55px #0005}
+.photo-tag{position:absolute;left:-14px;bottom:18px;background:white;color:var(--navy);padding:13px 17px;border-radius:12px;box-shadow:0 8px 25px #0003;font-weight:bold}
+main{max-width:1120px;margin:-34px auto 50px;padding:0 18px;position:relative}
+.panel{background:white;border-radius:18px;padding:25px;margin-bottom:20px;box-shadow:0 12px 34px #18243a10}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h2{margin:0;color:var(--navy);font-size:25px}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.datebox{background:#f5f1e7;border:1px solid #eadfbe;padding:10px 14px;border-radius:10px;color:#4e4328;font-size:13px;line-height:1.7}
+.rates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.rate{border:1px solid #eee5d2;background:#fcfaf5;border-radius:14px;padding:20px}
+.rate .label{color:var(--muted);font-size:13px}.rate strong{display:block;font-size:27px;color:var(--navy);margin:9px 0}.rate small{color:#8a7650}
+.rate-foot{font-size:12px;color:var(--muted);margin-top:15px;line-height:1.6}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.service{overflow:hidden;border:1px solid #e8eaf0;border-radius:15px;background:white}
+.service img{width:100%;height:190px;object-fit:cover;background:#f3f4f6}
+.service-body{padding:17px}.service h3{margin:0 0 7px;color:var(--navy)}.service p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.contact{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white}
+.contact h2{color:var(--gold)}.contact p{line-height:1.8;color:#e1e7f0}.contact a:not(.btn){color:var(--gold);font-weight:bold;text-decoration:none}
+.admin-toggle{background:transparent;border:1px solid #d5d9e2;color:#657086;padding:9px 12px;border-radius:8px}
+.admin{display:none;border-top:1px solid #eceef2;margin-top:16px;padding-top:16px}
+.admin input{width:min(100%,220px);padding:11px;border:1px solid #d4d8e1;border-radius:8px;margin:5px}
+.admin button{padding:11px 16px;border:0;border-radius:8px;background:var(--navy);color:white;font-weight:bold}
+footer{text-align:center;padding:24px;color:#778094;font-size:13px}
+@media(max-width:760px){nav{align-items:flex-start;flex-direction:column}nav div:last-child{display:flex;gap:14px;flex-wrap:wrap}nav a{margin:0}.hero{grid-template-columns:1fr;padding-top:34px;gap:28px}.hero-photo img{height:230px}.photo-tag{left:10px}.rates,.services{grid-template-columns:1fr}.panel{padding:20px}}
 </style>
 </head>
 <body>
 <header>
-  <p class="brand">SAFWAN EXCHANGE</p>
-  <p class="sub">USD TO BDT · EXCHANGE RATE</p>
-</header>
-<main class="wrap">
-  <section class="panel">
-    <h2>Today's Exchange Rate</h2>
-    <div class="pair"><span><span class="flag">🇺🇸</span> USD</span><span class="arrow">⇄</span><span><span class="flag">🇧🇩</span> BDT</span></div>
-    <div class="rates">
-      <div class="rate"><small>BUY RATE</small><strong id="buy">—</strong><div class="currency">BDT for 1 USD</div></div>
-      <div class="rate"><small>SELL RATE</small><strong id="sell">—</strong><div class="currency">BDT for 1 USD</div></div>
-    </div>
-    <p class="updated" id="updated">Rate not updated yet</p>
+<nav>
+  <div class="logo"><span class="coin">৳</span><span>SAFWAN EXCHANGE</span></div>
+  <div><a href="#rates">ডলার রেট</a><a href="#services">সার্ভিস</a><a href="#contact">যোগাযোগ</a></div>
+</nav>
+<section class="hero">
+  <div>
+    <div class="kicker">TRUST • VALUE • SERVICE</div>
+    <h1>আপনার নির্ভরযোগ্য<br>Money Exchange Partner</h1>
+    <p>ডলার রেট, ব্যাংকিং ও বিকাশ সংক্রান্ত তথ্য জানতে যোগাযোগ করুন। আপনার লেনদেনের আগে সর্বশেষ রেট নিশ্চিত করে নিন।</p>
     <div class="actions">
-      <a class="btn whatsapp" id="wa" href="https://wa.me/96178881367" target="_blank" rel="noopener">Message on WhatsApp</a>
-      <button class="admin" id="openAdmin">Admin: Update Rates</button>
+      <a class="btn" href="https://wa.me/9617881367" target="_blank" rel="noopener">WhatsApp এ যোগাযোগ</a>
+      <a class="btn outline" href="#rates">আজকের রেট দেখুন</a>
     </div>
-  </section>
-</main>
-<footer>SAFWAN EXCHANGE · Please confirm the rate before making an exchange.</footer>
-
-<div class="modal hidden" id="modal">
-  <div class="dialog">
-    <h2>Update Exchange Rates</h2>
-    <p class="hint">Enter your current rates. This starter version saves them in this browser on this device.</p>
-    <div class="formrow"><label for="buyInput">Buy rate (BDT per 1 USD)</label><input id="buyInput" type="number" min="0" step="0.01" placeholder="e.g. 120.00"></div>
-    <div class="formrow"><label for="sellInput">Sell rate (BDT per 1 USD)</label><input id="sellInput" type="number" min="0" step="0.01" placeholder="e.g. 121.00"></div>
-    <button class="save" id="save">Save Rates</button>
-    <button class="cancel" id="close">Cancel</button>
   </div>
-</div>
+  <div class="hero-photo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Bangladesh_Bank_in_2022.03.jpg" alt="Bangladesh Bank building">
+    <div class="photo-tag">💱 SAFWAN EXCHANGE</div>
+  </div>
+</section>
+</header>
+<main>
+<section class="panel" id="rates">
+  <div class="section-head">
+    <div><h2>আজকের ডলার রেট</h2><div class="sub">Today's Dollar Exchange Rate</div></div>
+    <div class="datebox"><b>তারিখ | Date</b><br><span id="date-bn"></span><br><span id="date-en"></span></div>
+  </div>
+  <div class="rates">
+    <div class="rate"><span class="label">🇺🇸 USD → 🇧🇩 BDT</span><strong id="rate-bdt">রেট জানতে WhatsApp করুন</strong><small>US Dollar to Bangladeshi Taka</small></div>
+    <div class="rate"><span class="label">🇺🇸 USD → 🇱🇧 LBP</span><strong id="rate-lbp">রেট জানতে WhatsApp করুন</strong><small>US Dollar to Lebanese Pound</small></div>
+  </div>
+  <div class="rate-foot">রেট প্রতিদিন/সময় অনুযায়ী পরিবর্তিত হতে পারে। এখানে কোনো অনুমানভিত্তিক রেট দেখানো হয়নি—লেনদেনের আগে WhatsApp-এ নিশ্চিত করুন।<br>Rates are indicative only when updated by the site owner. Please confirm the live rate before any transaction.</div>
+</section>
+
+<section class="panel" id="services">
+  <div class="section-head"><div><h2>আমাদের সার্ভিস</h2><div class="sub">Our Services</div></div></div>
+  <div class="services">
+    <article class="service">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Bangladesh_Bank_in_2022.03.jpg" alt="Bank building">
+      <div class="service-body"><h3>🏦 Bank Service</h3><p>ব্যাংকিং ও ব্যাংক ট্রান্সফার সংক্রান্ত তথ্যের জন্য যোগাযোগ করুন।</p></div>
+    </article>
+    <article class="service">
+      <img src="https://seekvectors.com/files/download/dfac9aaa4561ff1c9226a71ca109d465.png" alt="bKash logo">
+      <div class="service-body"><h3>বিকাশ | bKash</h3><p>বিকাশ সংক্রান্ত তথ্য ও সেবার জন্য WhatsApp-এ যোগাযোগ করুন।</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="panel contact" id="contact">
+  <h2>যোগাযোগ করুন | Contact Us</h2>
+  <p>WhatsApp / Phone: <a href="https://wa.me/9617881367" target="_blank" rel="noopener">+961 78 813 67</a><br>SAFWAN EXCHANGE 💱</p>
+  <a class="btn" href="https://wa.me/9617881367?text=Hello%20Safwan%20Exchange%2C%20please%20send%20me%20today%27s%20dollar%20rate." target="_blank" rel="noopener">Message on WhatsApp</a>
+</section>
+
+<section class="panel">
+  <button class="admin-toggle" onclick="let x=document.getElementById('admin');x.style.display=x.style.display==='block'?'none':'block'">রেট আপডেট (Site Owner)</button>
+  <div class="admin" id="admin">
+    <p class="sub">নতুন রেট লিখে Save করলে এই ডিভাইসের ব্রাউজারে দেখা যাবে। পাবলিক লাইভ সাইটে সবার জন্য রেট বদলাতে নিরাপদ সার্ভার-ভিত্তিক অ্যাডমিন প্যানেল লাগবে।</p>
+    <label>USD → BDT <input id="in-bdt" placeholder="যেমন: ১২২.৫০"></label>
+    <label>USD → LBP <input id="in-lbp" placeholder="যেমন: ৮৯,৫০০"></label>
+    <button onclick="saveRates()">Save Rates</button>
+  </div>
+</section>
+</main>
+<footer>© <span id="year"></span> SAFWAN EXCHANGE. All rights reserved.</footer>
 <script>
-const $=id=>document.getElementById(id);
-function showRates(){
-  const buy=localStorage.getItem('safwan_buy'),sell=localStorage.getItem('safwan_sell'),date=localStorage.getItem('safwan_date');
-  $('buy').textContent=buy?Number(buy).toFixed(2):'—';
-  $('sell').textContent=sell?Number(sell).toFixed(2):'—';
-  $('updated').textContent=date?'Last updated: '+date:'Rate not updated yet';
-  $('buyInput').value=buy||'';$('sellInput').value=sell||'';
-}
-$('openAdmin').onclick=()=>$('modal').classList.remove('hidden');
-$('close').onclick=()=>$('modal').classList.add('hidden');
-$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.add('hidden')};
-$('save').onclick=()=>{
-  const b=Number($('buyInput').value),s=Number($('sellInput').value);
-  if(!b||!s||b<0||s<0){alert('Please enter both rates.');return}
-  localStorage.setItem('safwan_buy',b);localStorage.setItem('safwan_sell',s);
-  localStorage.setItem('safwan_date',new Date().toLocaleString());
-  showRates();$('modal').classList.add('hidden');
-};
-showRates();
+const now=new Date();
+document.getElementById('date-bn').textContent=new Intl.DateTimeFormat('bn-BD',{day:'numeric',month:'long',year:'numeric'}).format(now);
+document.getElementById('date-en').textContent=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'long',year:'numeric'}).format(now);
+document.getElementById('year').textContent=now.getFullYear();
+function loadRates(){let b=localStorage.getItem('safwan_bdt'),l=localStorage.getItem('safwan_lbp');if(b)document.getElementById('rate-bdt').textContent=b+' BDT';if(l)document.getElementById('rate-lbp').textContent=l+' LBP'}
+function saveRates(){let b=document.getElementById('in-bdt').value.trim(),l=document.getElementById('in-lbp').value.trim();if(b){localStorage.setItem('safwan_bdt',b);document.getElementById('rate-bdt').textContent=b+' BDT'}if(l){localStorage.setItem('safwan_lbp',l);document.getElementById('rate-lbp').textContent=l+' LBP'}alert('এই ব্রাউজারে রেট আপডেট হয়েছে। পাবলিক সাইটে আপডেট করতে সার্ভার অ্যাডমিন প্যানেল লাগবে।')}
+loadRates();
 </script>
 </body>
 </html>
