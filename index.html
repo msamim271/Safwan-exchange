@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFWAN EXCHANGE</title>
+<style>
+:root{--navy:#103654;--blue:#176b9b;--pale:#eef6fb;--ink:#173247}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f7fa;color:var(--ink)}
+header{background:linear-gradient(135deg,#0d2c45,#176b9b);color:white;padding:30px 18px 42px;text-align:center}
+.brand{font-size:clamp(27px,6vw,42px);font-weight:800;letter-spacing:2px;margin:0}
+.sub{margin:10px 0 0;color:#d9edf9;letter-spacing:2px;font-size:12px}
+.wrap{max-width:760px;margin:-22px auto 40px;padding:0 16px}
+.panel{background:white;border-radius:18px;padding:23px;box-shadow:0 10px 30px #12334b14}
+h2{margin:0 0 18px;font-size:20px;color:var(--navy)}
+.pair{display:flex;align-items:center;justify-content:center;gap:15px;background:var(--pale);padding:16px;border-radius:13px;margin-bottom:18px;font-size:20px;font-weight:700}
+.flag{font-size:27px}.arrow{color:var(--blue)}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rate{border:1px solid #dce8ef;border-radius:14px;padding:18px;text-align:center}
+.rate small{display:block;color:#61798a;font-weight:700;letter-spacing:1px}
+.rate strong{display:block;font-size:clamp(23px,5vw,31px);color:var(--navy);margin-top:9px}
+.currency{font-size:13px;color:#60798a;margin-top:4px}
+.updated{text-align:center;color:#718594;font-size:12px;margin:17px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button,a.btn{border:0;border-radius:11px;padding:13px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;text-align:center;flex:1}
+.whatsapp{background:#168b55;color:white}.admin{background:#eaf2f7;color:var(--navy)}
+footer{text-align:center;color:#8293a0;font-size:12px;padding:0 15px 25px}
+.hidden{display:none!important}.formrow{margin:12px 0}.formrow label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input{width:100%;padding:12px;border:1px solid #ccdbe4;border-radius:9px;font-size:16px}
+.modal{position:fixed;inset:0;background:#081b2acc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5}
+.dialog{background:white;border-radius:16px;padding:22px;width:min(100%,420px);max-height:90vh;overflow:auto}
+.dialog h2{margin-bottom:8px}.hint{font-size:12px;color:#718594;line-height:1.5}
+.save{background:var(--blue);color:white;width:100%;margin-top:8px}.cancel{background:#edf2f5;color:#29465b;width:100%;margin-top:8px}
+@media(max-width:430px){.panel{padding:18px}.rates{gap:9px}.rate{padding:14px 8px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="brand">SAFWAN EXCHANGE</p>
+  <p class="sub">USD TO BDT · EXCHANGE RATE</p>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <h2>Today's Exchange Rate</h2>
+    <div class="pair"><span><span class="flag">🇺🇸</span> USD</span><span class="arrow">⇄</span><span><span class="flag">🇧🇩</span> BDT</span></div>
+    <div class="rates">
+      <div class="rate"><small>BUY RATE</small><strong id="buy">—</strong><div class="currency">BDT for 1 USD</div></div>
+      <div class="rate"><small>SELL RATE</small><strong id="sell">—</strong><div class="currency">BDT for 1 USD</div></div>
+    </div>
+    <p class="updated" id="updated">Rate not updated yet</p>
+    <div class="actions">
+      <a class="btn whatsapp" id="wa" href="https://wa.me/96178881367" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <button class="admin" id="openAdmin">Admin: Update Rates</button>
+    </div>
+  </section>
+</main>
+<footer>SAFWAN EXCHANGE · Please confirm the rate before making an exchange.</footer>
+
+<div class="modal hidden" id="modal">
+  <div class="dialog">
+    <h2>Update Exchange Rates</h2>
+    <p class="hint">Enter your current rates. This starter version saves them in this browser on this device.</p>
+    <div class="formrow"><label for="buyInput">Buy rate (BDT per 1 USD)</label><input id="buyInput" type="number" min="0" step="0.01" placeholder="e.g. 120.00"></div>
+    <div class="formrow"><label for="sellInput">Sell rate (BDT per 1 USD)</label><input id="sellInput" type="number" min="0" step="0.01" placeholder="e.g. 121.00"></div>
+    <button class="save" id="save">Save Rates</button>
+    <button class="cancel" id="close">Cancel</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function showRates(){
+  const buy=localStorage.getItem('safwan_buy'),sell=localStorage.getItem('safwan_sell'),date=localStorage.getItem('safwan_date');
+  $('buy').textContent=buy?Number(buy).toFixed(2):'—';
+  $('sell').textContent=sell?Number(sell).toFixed(2):'—';
+  $('updated').textContent=date?'Last updated: '+date:'Rate not updated yet';
+  $('buyInput').value=buy||'';$('sellInput').value=sell||'';
+}
+$('openAdmin').onclick=()=>$('modal').classList.remove('hidden');
+$('close').onclick=()=>$('modal').classList.add('hidden');
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.add('hidden')};
+$('save').onclick=()=>{
+  const b=Number($('buyInput').value),s=Number($('sellInput').value);
+  if(!b||!s||b<0||s<0){alert('Please enter both rates.');return}
+  localStorage.setItem('safwan_buy',b);localStorage.setItem('safwan_sell',s);
+  localStorage.setItem('safwan_date',new Date().toLocaleString());
+  showRates();$('modal').classList.add('hidden');
+};
+showRates();
+</script>
+</body>
+</html>
